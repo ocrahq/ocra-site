@@ -31,7 +31,7 @@ interface RecordCopy {
 export const record: Bilingual<RecordCopy> = {
   en: {
     lines: ["Every review on record,", "and it learns from you"],
-    body: "Reviews from CI, your terminal, and the GitHub app converge in one searchable history—complete with verdicts, findings, token spend, and latency.",
+    body: "Signed-in CLI and CI reviews share verdicts and counts by default. See individual findings when you enable findings sharing or when Ocra Cloud runs the review for you.",
     items: [
       {
         title: "Learnings from your decisions",
@@ -85,7 +85,7 @@ export const record: Bilingual<RecordCopy> = {
   },
   zh: {
     lines: ["每次审查都有记录，", "并从你的决定中学习"],
-    body: "来自 CI、终端与 GitHub App 的每次审查都汇入同一份可检索历史，完整记录结论、发现、token 消耗与耗时。",
+    body: "已登录的 CLI 和 CI 审查默认只上传结论和统计数据。开启发现共享，或由 Ocra Cloud 运行审查时，你还可以在历史记录中查看每条发现的详情。",
     items: [
       {
         title: "从你的决定里学习",
