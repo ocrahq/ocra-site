@@ -1,4 +1,4 @@
-import { EyesMark } from "@/components/brand/eyes-mark";
+import { OcraLogo } from "@/components/brand/eyes-mark";
 import type { Copy } from "@/lib/copy";
 import { WALL_MARKS } from "@/lib/landing/provider-marks";
 
@@ -18,7 +18,7 @@ export function Providers({ copy }: { copy: Copy["providers"] }) {
           <div className="prov-text">
             <h2 className="h2" id="providers-h">
               <span className="prov-chip">
-                <EyesMark size={40} />
+                <OcraLogo size={36} />
                 {copy.before}
               </span>{" "}
               {copy.after}

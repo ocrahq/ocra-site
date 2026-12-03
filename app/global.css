@@ -104,8 +104,8 @@ html[data-locale="zh"] .not-found [data-locale="en"] {
   }
 }
 
-/* The eye row beside the wordmark, everywhere the logo appears: the eyes
-   take the text colour, so the logo follows the ground it sits on. */
+/* The logo tile beside the wordmark, everywhere the logo appears. The tile
+   stays dark on every ground; a hairline sets it off a dark one. */
 .logo {
   display: inline-flex;
   align-items: center;
@@ -117,7 +117,16 @@ html[data-locale="zh"] .not-found [data-locale="en"] {
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
-.logo-eyes {
-  color: currentColor;
-  margin-top: 1px;
+.ocra-logo {
+  flex: none;
+  display: block;
+  border-radius: 23.4%;
+  box-shadow: 0 0 0 1px var(--logo-edge);
+}
+.ocra-logo-tile {
+  fill: var(--logo-tile);
+}
+.ocra-logo-eyes {
+  fill: var(--logo-eye);
+  fill-rule: evenodd;
 }
