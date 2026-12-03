@@ -68,17 +68,15 @@ if (localDir) {
   copyFrom(localDir, localDir);
 } else {
   const checkout = mkdtempSync(join(tmpdir(), "ocra-manual-"));
-  const token = process.env.GITHUB_TOKEN;
-  // The token goes in a header rather than the URL so it never appears in logs.
-  const auth = token
-    ? [
-        "-c",
-        `http.extraHeader=Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString("base64")}`,
-      ]
-    : [];
+  const { GITHUB_TOKEN: token, ...env } = process.env;
+  const auth = token ? ["--config-env=http.extraHeader=MANUAL_AUTH_HEADER"] : [];
+  if (token) {
+    env.MANUAL_AUTH_HEADER = `Authorization: Basic ${Buffer.from(`x-access-token:${token}`).toString("base64")}`;
+  }
   const git = (...args) =>
     execFileSync("git", [...auth, ...args], {
       cwd: checkout,
+      env,
       stdio: "inherit",
     });
   try {
