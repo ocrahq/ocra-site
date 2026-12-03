@@ -28,6 +28,8 @@ colors:
   block: "#1F1D1B"
   block-2: "#2A2725"
   on-block: "#F3F1EE"
+  logo-tile: "#1A1A1A"
+  logo-eye: "#F2F2F2"
   word: "#ECEBE8"
   ground-dark: "#161514"
   panel-dark: "#1F1D1B"
@@ -179,7 +181,7 @@ The landing page is calm and product-first: a warm neutral ground, the Ocra Clou
 
 ## Components
 
-- **Mark** (`components/brand/eyes-mark.tsx`): a jumping spider's front eye row, one even-odd path in `currentColor`, beside the lowercase wordmark (`components/logo.tsx`). In prose the product is "Ocra" and "Ocra Cloud" (`lib/copy/brand.ts`).
+- **Mark** (`OcraLogo`, `components/brand/eyes-mark.tsx`): a jumping spider's front eye row, white ringed eyes on the app icon's dark tile (`--logo-tile`, `--logo-eye`), the same in both themes, never inverted; on a dark ground a hairline (`--logo-edge`) sets it off. It sits beside the lowercase wordmark (`components/logo.tsx`) and in the providers headline. In prose the product is "Ocra" and "Ocra Cloud" (`lib/copy/brand.ts`).
 - **Screenshots** of the console are rendered from the console's build with its API mocked by sample data (never an account's), cropped and saved as WebP in both themes. Captions say "sample data" or "recorded example run".
 - **Stippled shapes**: extruded columns of the eye mark drawn as SVG with a noise filter; the hero's two rows bob slowly and the ink columns' glints look around and blink (inside the SVG, stopped under Reduce motion).
 - **Isometric cards** (`how.tsx`, `providers.tsx`): a plane turned `rotateX(55deg) rotateZ(-38..-40deg)` over a 48–75 px grid. The how-it-works cards show the recorded run; the provider cards show a selection from Ocra Cloud's provider list.

@@ -18,6 +18,10 @@
   --pen: #bd2718;
   /* Warning severity only. */
   --amber: #935508;
+  /* Ocra's logo: one dark tile in both themes, as the app icon. */
+  --logo-tile: #1a1a1a;
+  --logo-eye: #f2f2f2;
+  --logo-edge: transparent;
 
   /* color-mix() helpers for shadows and masks only. */
   --white: #ffffff;
@@ -80,6 +84,7 @@
   --line-2: #404040;
   --pen: #fd545f;
   --amber: #efad48;
+  --logo-edge: color-mix(in srgb, var(--white) 14%, transparent);
   --float:
     0 0 0 1px color-mix(in srgb, var(--white) 7%, transparent),
     0 1px 2px color-mix(in srgb, var(--black) 55%, transparent),
