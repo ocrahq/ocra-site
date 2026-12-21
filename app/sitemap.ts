@@ -5,6 +5,8 @@ import { siteUrl } from "@/lib/seo";
 import { localePath } from "@/lib/shared";
 import { docLanguages } from "@/lib/source";
 
+export const dynamic = "force-static";
+
 // The sitemap is prerendered, so this is when the build ran: each deploy
 // rebuilds every page, the manual included (scripts/sync-manual.mjs).
 const lastModified = new Date();

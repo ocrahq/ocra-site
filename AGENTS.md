@@ -4,11 +4,11 @@ Rules for humans and AI agents working on the Open-CR-Agent site: the landing pa
 
 ## Project
 
-- Next.js (App Router) + [Fumadocs](https://fumadocs.dev) + Tailwind CSS, deployed on Vercel.
+- Next.js (App Router) + [Fumadocs](https://fumadocs.dev) + Tailwind CSS, deployed on Cloudflare Workers with Static Assets.
 - Two languages: English at `/`, Chinese at `/zh`. Every page and every string exists in both.
 - `npm run verify`: `check` (Biome with warnings as errors, the colour and AGENTS checks, knip, `npm test`), the build, `typecheck` and the schema check. CI runs it; run it before every push.
 - CI follows the engine's `docs/ci.md` (targets, budgets, the rules that outrank speed): a job that sets up or runs longer than its ceiling in `.github/ci-budgets.json`, as it also did in the last run on main, fails the run.
-- **Nothing deploys automatically** (`vercel.json`: `git.deploymentEnabled: false`), neither pull requests nor `main`, because the Hobby plan rate-limits builds. Deploy hooks do not run while Git deployments are off. Check changes on a local `next build && next start`. Deploy as Working with agents says, with `VERCEL_SCOPE=<team> npm run deploy` (`scripts/deploy.sh`: the committed HEAD, which must be on `origin/main`, through a logged-in, pinned Vercel CLI), then open the changed pages live. Each deploy costs one build.
+- **Nothing deploys automatically.** Run `npm ci` and `npm run deploy` in a clean temporary worktree at green `origin/main` with Wrangler logged in. This exports the remote manual and publishes the site Worker. Check both languages, search, schemas and the www redirect live. Keep Vercel Git deployments disabled.
 
 | Path | Contents |
 |---|---|
@@ -29,7 +29,7 @@ Rules for humans and AI agents working on the Open-CR-Agent site: the landing pa
 The user manual's source lives in the main repository under `docs/manual/{en,zh}`, next to the code it documents. `content/docs` is generated and git-ignored. Edit the manual in the main repository; this repository only renders it.
 
 - Locally the sync script reads `MANUAL_DIR` (it must exist), else `../ocra/docs/manual`, else fetches as below. `MANUAL_SOURCE=remote` always fetches (CI).
-- On Vercel, and without a local checkout, it fetches `MANUAL_REPO` at `MANUAL_REF` (default: `main` of the public main repository). It fails if the copy lacks `en/` or `zh/`.
+- During deployment or without a local checkout, it fetches `MANUAL_REPO` at `MANUAL_REF` (default: `main` of the public main repository). It fails if the copy lacks `en/` or `zh/`.
 - The engine's JSON Schemas (`docs/schema/*.json`) are served at `/schema/<file>`, where their `$id` points, to any origin (CORS) and cached for a day (`next.config.mjs`). The sync refuses a schema whose `$id` is not this site's `/schema/<its file name>`, and CI's `npm run check:schemas` checks each one answers there after the build. Their v1 `$id`s use the old host `ocra.majincheng.com`, so its redirect to this site (path kept) must stay.
 
 ## How the site uses Fumadocs
@@ -37,7 +37,7 @@ The user manual's source lives in the main repository under `docs/manual/{en,zh}
 Read this before touching routing, the docs layout or MDX; it saves reading `@fumadocs/base-ui` and `fumadocs-core` from `node_modules`.
 
 - **Languages** (`lib/i18n.ts`): `en` and `zh`, `parser: "dir"`, `hideLocale: "default-locale"`. English has no prefix (`/docs/x`), Chinese does (`/zh/docs/x`).
-- **The prefix is hidden by a rewrite** (`next.config.mjs`): `/docs/x` is served from the prerendered `/en/docs/x`, so on the server Next sees `/en/...` while the browser sees `/...`. `components/providers.tsx` hands Fumadocs a `FrameworkProvider` whose pathname drops the hidden `/en`, so active links and pagination match on both sides; without it React discards the server HTML (a hydration error on every English docs page, fixed in site #20). Keep any new pathname-dependent component behind that provider. `/en/...` redirects permanently to `/...`. `/` is rewritten before the files, so that a client navigation home gets `/en.rsc` on Vercel; any other path after them, so the icons, the sitemap, the search API and `public/` answer first. No `proxy.ts`: it would run a function ahead of the CDN cache on every request.
+- **The prefix is hidden by a rewrite** (`next.config.mjs`): `/docs/x` is served from the prerendered `/en/docs/x`, so on the server Next sees `/en/...` while the browser sees `/...`. `components/providers.tsx` hands Fumadocs a `FrameworkProvider` whose pathname drops the hidden `/en`, so active links and pagination match on both sides; without it React discards the server HTML (a hydration error on every English docs page, fixed in site #20). Keep any new pathname-dependent component behind that provider. `/en/...` redirects permanently to `/...`. Production uses `worker/index.mjs` for these routes and the exported client navigation payloads.
 - **Providers by section:** Fumadocs' `RootProvider` (search, i18n UI, scroll lock) wraps only the manual (`app/[lang]/docs/layout.tsx`); the landing page and the 404 page get `next-themes` alone (`components/landing-theme.tsx`), with the same options (`lib/theme.ts`) so the theme carries across. Search is static: `app/api/search` is the index of both languages, built once at build time; the dialog fetches it on the first search and filters it by the page's language (`type: "static"` in `providers.tsx`). Nothing runs per keystroke.
 - **Landing sections render on the server.** `next build` rejects client imports of the full copy resolver (`getCopy`). Pass only the needed labels or server-rendered markup to stateful islands (`header-controls.tsx`, `hero-stage.tsx`, `copy-command.tsx`), never the whole copy.
 - **MDX components** the manual may use are registered in `components/mdx.tsx` (`Callout`, `Cards`/`Card`, `Steps`/`Step`, `Tabs`/`Tab`); register one there before the manual uses it, or the build fails.
