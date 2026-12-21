@@ -29,3 +29,9 @@ This check does not deploy or pin production to the tested engine commit. If eng
 ## License
 
 Apache-2.0
+
+## Cloudflare deployment
+
+Run `npm ci` and `npm run deploy` from a clean temporary worktree at green `origin/main` with Wrangler authenticated. The build fetches the engine manual from main. The `ocra-site` Worker serves the static export at ocracloud.com and redirects www. The console at app.ocracloud.com runs separately.
+
+To test locally, run `MANUAL_SOURCE=remote STATIC_EXPORT=1 SITE_URL=https://ocracloud.com npm run build`, then `npx wrangler@4.149.0 dev --local`.
