@@ -6,6 +6,7 @@ interface RecordCopy {
   lines: Lines;
   body: string;
   items: { title: string; body: string }[];
+  demo: { link: string; body: string; note: string };
   alt: string;
   note: string;
   views: {
@@ -50,6 +51,11 @@ export const record: Bilingual<RecordCopy> = {
         body: "Hear about every review, reviews with findings or only critical ones, plus a daily digest and a weekly report.",
       },
     ],
+    demo: {
+      link: "Why review `src/context.ts` first?",
+      body: "If you opt in, Ocra can put this task first when a test still imports the file and reviewers confirmed that link in two earlier PRs.",
+      note: "Real Hono PRs, simulated feedback and queue. Confirm the import in #5674, then undo.",
+    },
     alt: "Ocra Cloud's Reviews page: seven reviews with verdicts, findings by severity, files, tokens, duration and time",
     note: "The Reviews page, with sample data",
     views: {
@@ -104,6 +110,11 @@ export const record: Bilingual<RecordCopy> = {
         body: "每次审查、有发现的审查或只有严重问题时提醒你，另有每日摘要和每周报告。",
       },
     ],
+    demo: {
+      link: "为什么先审 `src/context.ts`？",
+      body: "初审优先级需手动开启。如果同一个测试仍引用这个文件，且两个历史 PR 都确认过这条关联，Ocra 可以把这项任务排到队首。",
+      note: "基于 Hono 的真实 PR，反馈和队列均为模拟。试着确认 #5674 中的关联，再撤销。",
+    },
     alt: "Ocra Cloud 的审查页：七次审查及其结论、按严重程度统计的发现、文件数、token、耗时和时间",
     note: "审查页，示例数据",
     views: {

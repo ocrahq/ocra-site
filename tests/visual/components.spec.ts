@@ -43,6 +43,14 @@ test("the theme toggle says whether the dark theme is on", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
 });
 
+for (const path of ["/", "/zh"]) {
+  test(`${path} links to the Hono demo with one confirmation still needed`, async ({ page }) => {
+    await page.goto(path);
+    const replay = "https://app.ocracloud.com/demo?view=evidence&repo=hono&votes=1";
+    await expect(page.locator(`a[href="${replay}"]`)).toBeVisible();
+  });
+}
+
 for (const width of [1440, 1920]) {
   test.describe(`at ${width}px wide`, () => {
     test.use({ viewport: { width, height: 900 } });
