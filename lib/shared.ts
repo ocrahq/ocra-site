@@ -16,5 +16,7 @@ export function localePath(locale: Locale, path: string): string {
 // ocra Cloud's console; the landing page's sign-in and "start" links.
 export const cloudUrl = "https://app.ocracloud.com";
 
-// Public, zero-auth live review pipeline replay in ocra Cloud.
+// Public replays in Ocra Cloud. Start Hono one confirmation short so
+// the visitor can move a task up and undo that change.
 export const demoUrl = `${cloudUrl}/demo`;
+export const evidenceDemoUrl = `${demoUrl}?view=evidence&repo=hono&votes=1`;

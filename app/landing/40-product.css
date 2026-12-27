@@ -142,6 +142,16 @@
   font-size: 15px;
   color: var(--t2);
 }
+.where-demo {
+  padding-inline: 26px;
+}
+.where-demo .ulink {
+  min-height: 36px;
+  margin-top: 8px;
+}
+.where-demo p {
+  margin-top: 8px;
+}
 .where-art {
   position: relative;
   display: grid;
@@ -365,6 +375,9 @@
 @media (max-width: 599px) {
   .acc-item {
     padding: 18px 20px;
+  }
+  .where-demo {
+    padding-inline: 20px;
   }
   .where-art {
     border-radius: 24px;

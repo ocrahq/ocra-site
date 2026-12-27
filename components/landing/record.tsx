@@ -1,5 +1,6 @@
 import type { Copy } from "@/lib/copy";
-import { Lines, Themed } from "./parts";
+import { evidenceDemoUrl } from "@/lib/shared";
+import { Arrow, Inline, Lines, Themed } from "./parts";
 
 // Every review in one history: an accordion of what the console does with
 // it (one open at a time, native <details name>, no script) beside the
@@ -25,6 +26,16 @@ export function Record({ copy }: { copy: Copy["record"] }) {
                 <p>{item.body}</p>
               </details>
             ))}
+            <div className="where-demo">
+              <a className="ulink" href={evidenceDemoUrl}>
+                <span>
+                  <Inline text={copy.demo.link} />
+                </span>
+                <Arrow />
+              </a>
+              <p className="t2">{copy.demo.body}</p>
+              <p className="small t3">{copy.demo.note}</p>
+            </div>
           </div>
           <figure className="where-art">
             <div className="where-stage">
